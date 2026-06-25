@@ -1,0 +1,22 @@
+!pip install gensim scipy
+import gensim.downloader as api
+from scipy.spatial.distance import cosine
+
+print("Loading model...")
+model = api.load("word2vec-google-news-300")
+
+print("\nKing vector (first 10):", model['king'][:10])
+
+print("\nSimilar to 'king':")
+for w, s in model.most_similar('king')[:10]:
+    print(w, round(s,4))
+
+print("\nking - man + woman ≈", model.most_similar(['king','woman'], ['man'], topn=1)[0])
+
+print("\nparis + italy - france:")
+print(model.most_similar(['paris','italy'], ['france'])[:5])
+
+print("\nwalking + swimming - walk:")
+print(model.most_similar(['walking','swimming'], ['walk'])[:5])
+
+print("\nSimilarity (king, queen):", round(1 - cosine(model['king'], model['queen']),4))
